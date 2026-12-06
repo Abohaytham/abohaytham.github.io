@@ -28,7 +28,7 @@ export const Subtitle: React.FC<{ar: string; en: string; top: number; from: numb
         transform: `translateY(${(1 - pop) * 30}px) scale(${0.9 + pop * 0.1})`,
       }}
     >
-      <div
+      {ar ? <div
         dir="rtl"
         style={{
           fontWeight: 700,
@@ -41,7 +41,7 @@ export const Subtitle: React.FC<{ar: string; en: string; top: number; from: numb
         }}
       >
         {ar}
-      </div>
+      </div> : null}
       <div
         dir="ltr"
         style={{

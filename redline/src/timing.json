@@ -1,15 +1,315 @@
 {
-  "voiceFile": null,
-  "totalMs": 21500,
-  "segments": [
-    {"id": 1, "startMs": 0,     "endMs": 1200,  "ar": "هذا الحوثي", "en": "THIS IS THE HOUTHI"},
-    {"id": 2, "startMs": 1400,  "endMs": 4000,  "ar": "يوم عجز يواجه السعودية في الميدان", "en": "WHEN IT FAILED TO FACE SAUDI ARABIA ON THE BATTLEFIELD"},
-    {"id": 3, "startMs": 4200,  "endMs": 6600,  "ar": "راح يستهدف المطارات والمدنيين", "en": "IT WENT AFTER AIRPORTS AND CIVILIANS"},
-    {"id": 4, "startMs": 6800,  "endMs": 8800,  "ar": "يرمي صواريخه باتجاه مكة", "en": "FIRING ITS MISSILES TOWARD MECCA"},
-    {"id": 5, "startMs": 8900,  "endMs": 10200, "ar": "قبلة المسلمين", "en": "THE QIBLA OF ALL MUSLIMS"},
-    {"id": 6, "startMs": 10500, "endMs": 12400, "ar": "يقول إنه يدافع عن الأمة؟", "en": "AND IT CLAIMS TO DEFEND THE UMMAH?"},
-    {"id": 7, "startMs": 12700, "endMs": 14000, "ar": "بس اسمعها مني", "en": "BUT HEAR IT FROM ME"},
-    {"id": 8, "startMs": 14200, "endMs": 16000, "ar": "السعودية خط أحمر", "en": "SAUDI ARABIA IS A RED LINE", "accentMs": 14900},
-    {"id": 9, "startMs": 16300, "endMs": 20000, "ar": "أرضها وأهلها ومقدساتها، دونها رجال", "en": "ITS LAND, ITS PEOPLE, ITS HOLY SITES — GUARDED BY MEN"}
-  ]
+ "voiceFile": "voice_ref.m4a",
+ "audioCredit": "@iz.oz1",
+ "totalMs": 96600,
+ "lines": [
+  {
+   "scene": "A",
+   "ar": "يوم عجز عن مواجهة السعودية",
+   "en": "WHEN THEY FAILED TO FACE SAUDI ARABIA",
+   "startMs": 640,
+   "endMs": 2720
+  },
+  {
+   "scene": "A",
+   "ar": "بساحة المعارك والقتال",
+   "en": "ON THE BATTLEFIELD AND IN COMBAT",
+   "startMs": 2720,
+   "endMs": 4440
+  },
+  {
+   "scene": "B",
+   "ar": "راح للأبرياء والمدنيين المساكين الضعوف",
+   "en": "THEY TURNED TO INNOCENT, HELPLESS CIVILIANS",
+   "startMs": 4440,
+   "endMs": 7840
+  },
+  {
+   "scene": "C",
+   "ar": "هذا الحوثي",
+   "en": "THIS IS THE HOUTHI",
+   "startMs": 7840,
+   "endMs": 10440
+  },
+  {
+   "scene": "D",
+   "ar": "دام إنه ماشي ويموت على وشك خلاص بيندمر",
+   "en": "KNOWING THEIR END IS NEAR AND DESTRUCTION IS COMING",
+   "startMs": 10440,
+   "endMs": 17440
+  },
+  {
+   "scene": "E",
+   "ar": "قال تدري خلني أرمي",
+   "en": "THEY DECIDED TO TARGET",
+   "startMs": 17440,
+   "endMs": 19200
+  },
+  {
+   "scene": "E",
+   "ar": "مكة قبلة المسلمين",
+   "en": "MAKKAH, THE QIBLAH OF ALL MUSLIMS",
+   "startMs": 19200,
+   "endMs": 20680
+  },
+  {
+   "scene": "F",
+   "ar": "يقول إنه مسلم",
+   "en": "HE CLAIMS TO BE A MUSLIM",
+   "startMs": 20680,
+   "endMs": 21720
+  },
+  {
+   "scene": "F",
+   "ar": "الحوثي يقول إنه مسلم",
+   "en": "THE HOUTHI CLAIMS TO BE A MUSLIM",
+   "startMs": 21720,
+   "endMs": 23360
+  },
+  {
+   "scene": "F",
+   "ar": "كيف جيت مسلم",
+   "en": "HOW CAN YOU CALL YOURSELF A MUSLIM",
+   "startMs": 23360,
+   "endMs": 24280
+  },
+  {
+   "scene": "G",
+   "ar": "وانت ترمي الكعبة",
+   "en": "WHILE YOU ATTACK THE KAABA",
+   "startMs": 24610,
+   "endMs": 25760
+  },
+  {
+   "scene": "G",
+   "ar": "قبلة المسلمين",
+   "en": "THE DIRECTION OF MUSLIMS' PRAYERS",
+   "startMs": 25760,
+   "endMs": 26840
+  },
+  {
+   "scene": "H",
+   "ar": "وترمي المطارات",
+   "en": "YOU TARGET AIRPORTS",
+   "startMs": 26840,
+   "endMs": 28240
+  },
+  {
+   "scene": "I",
+   "ar": "وترمي المعتمر",
+   "en": "YOU STRIKE UMRAH PILGRIMS",
+   "startMs": 28240,
+   "endMs": 29280
+  },
+  {
+   "scene": "J",
+   "ar": "وحتى الأطفال",
+   "en": "AND EVEN THE CHILDREN",
+   "startMs": 29290,
+   "endMs": 30560
+  },
+  {
+   "scene": "J",
+   "ar": "اللي ما يعرفون وش معنى الحرب",
+   "en": "WHO DON'T EVEN KNOW WHAT WAR MEANS",
+   "startMs": 30560,
+   "endMs": 32160
+  },
+  {
+   "scene": "J",
+   "ar": "ما سلموا منهم",
+   "en": "WERE NOT SPARED",
+   "startMs": 32160,
+   "endMs": 33600
+  },
+  {
+   "scene": "K",
+   "ar": "والأفعال هذي ما هي من أشكال الشجاعة",
+   "en": "THESE ACTIONS HAVE NOTHING TO DO WITH BRAVERY",
+   "startMs": 33600,
+   "endMs": 35640
+  },
+  {
+   "scene": "L",
+   "ar": "هذي صورة تأكد لنا",
+   "en": "THIS CONFIRMS TO US",
+   "startMs": 36360,
+   "endMs": 38400
+  },
+  {
+   "scene": "L",
+   "ar": "إن الحوثي طبعه الخيانة والغدر",
+   "en": "THAT BETRAYAL AND TREACHERY ARE THE HOUTHI'S NATURE",
+   "startMs": 38400,
+   "endMs": 41120
+  },
+  {
+   "scene": "L",
+   "ar": "ولا يملك أي مبادئ",
+   "en": "AND THEY HAVE NO PRINCIPLES",
+   "startMs": 41120,
+   "endMs": 42600
+  },
+  {
+   "scene": "M",
+   "ar": "وأمس شفنا اختلاف جنسيات الشهداء",
+   "en": "YESTERDAY WE SAW THE MARTYRS' DIFFERENT NATIONALITIES",
+   "startMs": 42600,
+   "endMs": 45360
+  },
+  {
+   "scene": "M",
+   "ar": "واختلاف أعمارهم",
+   "en": "AND DIFFERENT AGES",
+   "startMs": 45360,
+   "endMs": 47000
+  },
+  {
+   "scene": "M",
+   "ar": "الضحايا والمصابين",
+   "en": "THE VICTIMS AND THE WOUNDED",
+   "startMs": 47000,
+   "endMs": 49080
+  },
+  {
+   "scene": "N",
+   "ar": "الله يرحم المتوفين",
+   "en": "MAY ALLAH HAVE MERCY ON THE DECEASED",
+   "startMs": 49080,
+   "endMs": 50280
+  },
+  {
+   "scene": "N",
+   "ar": "ويشفي المصابين",
+   "en": "AND HEAL THE INJURED",
+   "startMs": 50280,
+   "endMs": 51840
+  },
+  {
+   "scene": "O",
+   "ar": "شهداء الأمس",
+   "en": "YESTERDAY'S MARTYRS",
+   "startMs": 51840,
+   "endMs": 53120
+  },
+  {
+   "scene": "O",
+   "ar": "كانوا يمارسون أعمالهم",
+   "en": "WERE DOING THEIR WORK",
+   "startMs": 53120,
+   "endMs": 54880
+  },
+  {
+   "scene": "O",
+   "ar": "بشرف وعزة",
+   "en": "WITH HONOR AND DIGNITY",
+   "startMs": 54880,
+   "endMs": 56560
+  },
+  {
+   "scene": "P",
+   "ar": "منهم اللي مسافر ومشتاق للعائلة",
+   "en": "ONE WAS A TRAVELER LONGING FOR HIS FAMILY",
+   "startMs": 56560,
+   "endMs": 59480
+  },
+  {
+   "scene": "Q",
+   "ar": "ومنهم اللي رايح يعتمر",
+   "en": "ANOTHER WAS ON HIS WAY TO UMRAH",
+   "startMs": 59480,
+   "endMs": 60760
+  },
+  {
+   "scene": "R",
+   "ar": "والمعتمرين تغيرت ألوان إحراماتهم",
+   "en": "PILGRIMS WHOSE IHRAM CHANGED COLOR",
+   "startMs": 60760,
+   "endMs": 63000
+  },
+  {
+   "scene": "R",
+   "ar": "من الأبيض",
+   "en": "FROM WHITE",
+   "startMs": 63000,
+   "endMs": 63930
+  },
+  {
+   "scene": "R",
+   "ar": "إلى الأحمر",
+   "en": "TO RED",
+   "startMs": 63930,
+   "endMs": 64480
+  },
+  {
+   "scene": "S",
+   "ar": "يالحوثي الوافر غبي لا شماته",
+   "en": "O HOUTHI, FULL OF FOLLY",
+   "startMs": 65480,
+   "endMs": 68880
+  },
+  {
+   "scene": "S",
+   "ar": "من التعب ما اخذت غير المناقيد",
+   "en": "ALL YOUR TOIL BROUGHT YOU NOTHING BUT LOSS",
+   "startMs": 68880,
+   "endMs": 71280
+  },
+  {
+   "scene": "S",
+   "ar": "على بنات الريح مدري خواته",
+   "en": "ON WIND-SWIFT STEEDS",
+   "startMs": 71280,
+   "endMs": 73920
+  },
+  {
+   "scene": "S",
+   "ar": "جوكم شغاميم العيال الأواليد",
+   "en": "THE BRAVEST OF OUR SONS CAME FOR YOU",
+   "startMs": 73920,
+   "endMs": 76280
+  },
+  {
+   "scene": "S",
+   "ar": "صقور المنايا يا مدور مماته",
+   "en": "FALCONS OF DEATH, FOR WHOEVER SEEKS HIS END",
+   "startMs": 76280,
+   "endMs": 78880
+  },
+  {
+   "scene": "S",
+   "ar": "حي الصقور اللي إذا هدت تصيد",
+   "en": "HAIL THE FALCONS THAT STRIKE WHEN THEY DIVE",
+   "startMs": 78880,
+   "endMs": 81640
+  },
+  {
+   "scene": "T",
+   "ar": "حنا مقابيس الوغى وامنياته",
+   "en": "WE ARE THE FIRE OF BATTLE",
+   "startMs": 81640,
+   "endMs": 84520
+  },
+  {
+   "scene": "T",
+   "ar": "وحنا مطببة الكبود الملاهيد",
+   "en": "AND THE CURE FOR WOUNDED HEARTS",
+   "startMs": 84520,
+   "endMs": 86880
+  },
+  {
+   "scene": "T",
+   "ar": "اليا ضرب سلماننا في عصاته",
+   "en": "WHEN OUR SALMAN STRIKES WITH HIS STAFF",
+   "startMs": 86880,
+   "endMs": 89120
+  },
+  {
+   "scene": "T",
+   "ar": "على الخشوم يعود الظفر رعديد",
+   "en": "VICTORY RETURNS, PROUD AND HIGH",
+   "startMs": 89120,
+   "endMs": 94960
+  }
+ ]
 }

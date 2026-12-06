@@ -1,6 +1,6 @@
 import React from "react";
 import {AbsoluteFill, interpolate, useCurrentFrame} from "remotion";
-import {FONT, HANDLE, H, W} from "../theme";
+import {FONT, HANDLE, H, TIMING, W} from "../theme";
 
 export const Grain: React.FC = () => {
   const frame = useCurrentFrame();
@@ -44,6 +44,13 @@ export const Handle: React.FC = () => (
     }}
   >
     {HANDLE}
+    {TIMING.audioCredit && (
+      <div style={{fontSize: 22, fontWeight: 700, opacity: 0.75, textAlign: "right", marginTop: -4}}>
+        <span dir="rtl" style={{unicodeBidi: "isolate"}}>
+          الصوت: <span dir="ltr" style={{unicodeBidi: "isolate"}}>{TIMING.audioCredit}</span>
+        </span>
+      </div>
+    )}
   </div>
 );
 

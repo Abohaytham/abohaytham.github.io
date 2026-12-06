@@ -17,7 +17,8 @@ p = next(iter(get(api)["query"]["pages"].values()))
 ii = p["imageinfo"][0]; m = ii["extmetadata"]
 strip = lambda s: re.sub("<[^>]+>", "", s or "").strip()
 os.makedirs("public/img", exist_ok=True)
-open(f"public/img/{out}.jpg", "wb").write(get(ii["thumburl"], True))
+data = get(ii["thumburl"], True)  # download first: never leave an empty file behind
+open(f"public/img/{out}.jpg", "wb").write(data)
 cred = {"file": out + ".jpg", "title": title, "author": strip(m.get("Artist", {}).get("value")), "license": m.get("LicenseShortName", {}).get("value"), "source": ii["descriptionurl"]}
 creds = json.load(open("public/img/credits.json")) if os.path.exists("public/img/credits.json") else []
 creds = [c for c in creds if c["file"] != cred["file"]] + [cred]

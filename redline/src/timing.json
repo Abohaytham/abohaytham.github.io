@@ -1,0 +1,15 @@
+{
+  "voiceFile": null,
+  "totalMs": 21500,
+  "segments": [
+    {"id": 1, "startMs": 0,     "endMs": 1200,  "ar": "هذا الحوثي", "en": "THIS IS THE HOUTHI"},
+    {"id": 2, "startMs": 1400,  "endMs": 4000,  "ar": "يوم عجز يواجه السعودية في الميدان", "en": "WHEN IT FAILED TO FACE SAUDI ARABIA ON THE BATTLEFIELD"},
+    {"id": 3, "startMs": 4200,  "endMs": 6600,  "ar": "راح يستهدف المطارات والمدنيين", "en": "IT WENT AFTER AIRPORTS AND CIVILIANS"},
+    {"id": 4, "startMs": 6800,  "endMs": 8800,  "ar": "يرمي صواريخه باتجاه مكة", "en": "FIRING ITS MISSILES TOWARD MECCA"},
+    {"id": 5, "startMs": 8900,  "endMs": 10200, "ar": "قبلة المسلمين", "en": "THE QIBLA OF ALL MUSLIMS"},
+    {"id": 6, "startMs": 10500, "endMs": 12400, "ar": "يقول إنه يدافع عن الأمة؟", "en": "AND IT CLAIMS TO DEFEND THE UMMAH?"},
+    {"id": 7, "startMs": 12700, "endMs": 14000, "ar": "بس اسمعها مني", "en": "BUT HEAR IT FROM ME"},
+    {"id": 8, "startMs": 14200, "endMs": 16000, "ar": "السعودية خط أحمر", "en": "SAUDI ARABIA IS A RED LINE", "accentMs": 14900},
+    {"id": 9, "startMs": 16300, "endMs": 20000, "ar": "أرضها وأهلها ومقدساتها، دونها رجال", "en": "ITS LAND, ITS PEOPLE, ITS HOLY SITES — GUARDED BY MEN"}
+  ]
+}

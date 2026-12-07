@@ -43,7 +43,12 @@ const clamp = {extrapolateLeft: "clamp", extrapolateRight: "clamp"} as const;
 export const ease = Easing.bezier(0.16, 1, 0.3, 1);
 
 /** Scene context: the scene's global start frame, so words can be addressed by their index in WORDS. */
-export const SceneCtx = createContext({from: 0, dur: 0});
+export const SceneCtx = createContext({from: 0, dur: 0, px: 0, py: 0});
+/** Camera offset of the current panel (px, py): photos/decor add a share of it on top → parallax depth. */
+const useParallax = (k: number) => {
+  const {px, py} = useContext(SceneCtx);
+  return `translate(${px * k}px, ${py * k}px)`;
+};
 export const useWordAt = () => {
   const {from} = useContext(SceneCtx);
   return (i: number) => wf(i) - from;
@@ -306,10 +311,11 @@ export const Pop: React.FC<{at: number; x: number; y: number; rot?: number; spin
   z,
 }) => {
   const f = useCurrentFrame();
+  const par = useParallax(0.22);
   const s = useSpringIn(at, 10);
   if (f < at) return null;
   return (
-    <div style={{position: "absolute", left: x, top: y, zIndex: z, transform: `scale(${s}) rotate(${rot + spin * (f - at)}deg)`, transformOrigin: "center"}}>
+    <div style={{position: "absolute", left: x, top: y, zIndex: z, transform: `${par} scale(${s}) rotate(${rot + spin * (f - at)}deg)`, transformOrigin: "center"}}>
       {children}
     </div>
   );
@@ -526,6 +532,7 @@ export const Cut: React.FC<{
   onLight?: boolean;
 }> = ({src, x, y, w, at = 0, float = 8, fadeBottom, fadeLeft, filter = "", from = "bottom", onLight}) => {
   const f = useCurrentFrame();
+  const par = useParallax(0.45);
   const p = interpolate(f - at, [0, 16], [0, 1], {...clamp, easing: ease});
   const off = 140 * (1 - p);
   const dx = from === "left" ? -off : from === "right" ? off : 0;
@@ -536,7 +543,7 @@ export const Cut: React.FC<{
       ? "linear-gradient(to right, transparent 2%, black 30%)"
       : undefined;
   return (
-    <div style={{position: "absolute", left: x, top: y, width: w, opacity: p, transform: `translate(${dx}px, ${dy}px)`}}>
+    <div style={{position: "absolute", left: x, top: y, width: w, opacity: p, transform: `${par} translate(${dx}px, ${dy}px)`}}>
       <Img
         src={staticFile(src)}
         style={{
@@ -570,6 +577,7 @@ export const Photo: React.FC<{
   border?: number;
 }> = ({src, x, y, w, h, at = 0, rot = 0, circle, color, pos = "50% 50%", border = 14}) => {
   const f = useCurrentFrame();
+  const par = useParallax(0.32);
   const s = useSpringIn(at, 14);
   const p = interpolate(f - at, [0, 10], [0, 1], {...clamp, easing: ease});
   if (f < at) return null;
@@ -586,7 +594,7 @@ export const Photo: React.FC<{
         overflow: "hidden",
         boxShadow: "0 30px 60px rgba(0,0,0,0.45)",
         opacity: p,
-        transform: `rotate(${rot + 9 * (1 - s)}deg) scale(${0.78 + 0.22 * s})`,
+        transform: `${par} rotate(${rot + 9 * (1 - s)}deg) scale(${0.78 + 0.22 * s})`,
         filter: p < 1 ? `blur(${12 * (1 - p)}px)` : undefined,
         background: "#222",
       }}
@@ -627,18 +635,23 @@ const CircleCredit: React.FC<{src: string; w: number}> = ({src, w}) => {
   );
 };
 
-/** Scene shell: zoom-blur entry + slow push, and the scene context for word timing. */
-export const Shell: React.FC<{from: number; dur: number; bg: React.ReactNode; children: React.ReactNode}> = ({from, dur, bg, children}) => {
+/**
+ * Scene shell: scene context for word timing + camera offset (for parallax) and a slow push-in.
+ * Entry/exit motion is done by the camera in Montage (whip pans across one continuous world), and the
+ * background is the global world background — `bg` is kept only to document each scene's look.
+ */
+export const Shell: React.FC<{from: number; dur: number; px?: number; py?: number; bg?: React.ReactNode; children: React.ReactNode}> = ({
+  from,
+  dur,
+  px = 0,
+  py = 0,
+  children,
+}) => {
   const f = useCurrentFrame();
-  const p = interpolate(f, [0, 8], [0, 1], {...clamp, easing: ease});
-  const push = interpolate(f, [0, dur], [1, 1.045], clamp);
-  const blur = 18 * (1 - p);
+  const push = interpolate(f, [0, dur], [1, 1.06], clamp);
   return (
-    <SceneCtx.Provider value={{from, dur}}>
-      <AbsoluteFill style={{transform: `scale(${(1.2 - 0.2 * p) * push})`, filter: blur > 0.2 ? `blur(${blur}px)` : undefined}}>
-        {bg}
-        {children}
-      </AbsoluteFill>
+    <SceneCtx.Provider value={{from, dur, px, py}}>
+      <AbsoluteFill style={{transform: `scale(${push})`}}>{children}</AbsoluteFill>
     </SceneCtx.Provider>
   );
 };

@@ -34,7 +34,7 @@ import {
   Zigzag,
 } from "./kit";
 
-export type SP = {from: number; dur: number};
+export type SP = {from: number; dur: number; px?: number; py?: number};
 const clamp = {extrapolateLeft: "clamp", extrapolateRight: "clamp"} as const;
 const SH = "0 12px 34px rgba(0,0,0,0.42)";
 
@@ -318,12 +318,12 @@ export const S10: React.FC<SP> = (p) => {
     <Shell {...p} bg={<GrayBg />}>
       <Dots at={4} x={120} y={240} />
       {HAS.cobra ? (
-        <Cut src="cut/cobra.png" x={-30} y={1150} w={1040} at={at(61)} from="left" fadeLeft onLight float={5} />
+        <Cut src="cut/cobra.png" x={-30} y={1150} w={1040} at={at(56)} from="left" fadeLeft onLight float={5} />
       ) : (
         <Rings at={at(60)} cx={330} cy={1320} r={150} color={INK} />
       )}
-      <Hexagon at={at(62)} x={110} y={1590} size={130} />
-      <Chevrons at={at(63)} x={720} y={1600} />
+      <Hexagon at={6} x={110} y={1590} size={130} />
+      <Chevrons at={10} x={720} y={1600} />
       <Stack top={290}>
         <Row gap={16}>
           <KW i={55} size={76} w={700} />
@@ -627,9 +627,9 @@ export const End: React.FC<SP> = (p) => (
   <Shell {...p} bg={<BlackBg glow={0.5} y={50} />}>
     <SaudiOutline at={0} x={60} y={560} w={960} h={760} fill="rgba(215,20,30,0.10)" stroke="rgba(215,20,30,0.75)" draw={30} />
     <Stack top={700} align="center">
-      <KW at={3} t="السعودية" size={168} color="white" />
-      <Marker at={12}>
-        <KW at={15} t="خط أحمر" size={196} color="white" anim="pop" />
+      <KW at={9} t="السعودية" size={168} color="white" />
+      <Marker at={17}>
+        <KW at={20} t="خط أحمر" size={196} color="white" anim="pop" />
       </Marker>
     </Stack>
   </Shell>

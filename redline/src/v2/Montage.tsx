@@ -2,10 +2,10 @@ import React from "react";
 import {AbsoluteFill, Html5Audio, interpolate, random, Sequence, staticFile, useCurrentFrame} from "remotion";
 import {ensureFonts} from "../fonts";
 import {Grain} from "../components/Overlays";
-import {FONT, FPS, HANDLE} from "../theme";
-import {sf, wf} from "./words";
+import {FONT, FPS, HANDLE, RED} from "../theme";
+import {sf, wf, WORDS} from "./words";
 import {INK} from "./kit";
-import {bgAt, type Kind, makeWin, mountRange, panelAt, worldShift} from "./camera";
+import {bgAt, buildWorld, camAt, holdOf, type Kind, mountRange, moveAt, type Node, sceneOffset, SH, SW} from "./camera";
 import * as S from "./scenes";
 
 export const VOICE = "voice_cut.wav";
@@ -14,49 +14,57 @@ export const TOTAL_S = 66.0;
 export const totalFramesV2 = () => sf(TOTAL_S);
 
 type Tone = "light" | "dark";
-// name, start (s), scene, background, whip into this scene: direction the content travels (deg, y down), camera roll (deg)
+// name, start (s), scene, background, direction the camera flies into this scene (deg on screen, 0 = right, 90 = down), roll (deg)
 const TIMELINE: [string, number, React.FC<S.SP>, Kind, number, number][] = [
   ["يوم عجز عن مواجهة السعودية", 0, S.S1, "black", 0, 0],
-  ["بساحة المعارك", 2.48, S.S2, "gray", 180, 0],
-  ["راح للأبرياء", 4.4, S.S3, "red", 270, 8],
-  ["هذا الحوثي", 8.85, S.S4, "black", 200, -10],
-  ["خلني أرمي مكة", 10.8, S.S5, "cream", 90, 0],
-  ["كيف جيت مسلم", 13.82, S.S6, "gray", 160, 10],
-  ["ترمي الكعبة", 16.58, S.S7a, "gray", 225, -8],
-  ["المطارات", 17.8, S.S7b, "black", 180, 0],
-  ["المعتمر", 18.83, S.S7c, "red", 0, 6],
-  ["الأطفال", 20.55, S.S8, "gray", 270, -6],
-  ["الشجاعة", 24.85, S.S9, "black", 200, 10],
-  ["الخيانة والغدر", 26.72, S.S10, "gray", 135, -10],
-  ["مبادئ", 31.36, S.S11, "red", 270, 0],
-  ["شهداء الأمس", 33.2, S.S12, "cream", 180, 8],
-  ["مسافر", 37.84, S.S13a, "gray", 225, -8],
-  ["رايح يعتمر", 40.2, S.S13b, "black", 160, 10],
-  ["من الأبيض للأحمر", 42.85, S.S14, "gray", 270, -6],
-  ["قصيدة ١", 46.5, S.S15, "black", 180, 0],
-  ["قصيدة ٢", 50.22, S.S15b, "black", 250, -8],
-  ["حنا مقابيس الوغى", 52.8, S.S16, "gray", 135, 10],
-  ["وحنا مطببة الكبود", 55.6, S.S16b, "black", 200, -10],
-  ["سلماننا", 58.25, S.S17, "red", 290, 8],
-  ["رعديد", 60.52, S.S18, "black", 160, -8],
-  ["السعودية خط أحمر", 63.4, S.End, "black", 270, 0],
+  ["بساحة المعارك", 2.48, S.S2, "gray", 0, 0],
+  ["راح للأبرياء", 4.4, S.S3, "red", 90, 8],
+  ["هذا الحوثي", 8.85, S.S4, "black", 0, -10],
+  ["خلني أرمي مكة", 10.8, S.S5, "cream", 300, 0],
+  ["كيف جيت مسلم", 13.82, S.S6, "gray", 10, 10],
+  ["ترمي الكعبة", 16.58, S.S7a, "gray", 55, -8],
+  ["المطارات", 17.8, S.S7b, "black", 0, 0],
+  ["المعتمر", 18.83, S.S7c, "red", 90, 6],
+  ["الأطفال", 20.55, S.S8, "gray", 0, -6],
+  ["الشجاعة", 24.85, S.S9, "black", 300, 10],
+  ["الخيانة والغدر", 26.72, S.S10, "gray", 0, -10],
+  ["مبادئ", 31.36, S.S11, "red", 90, 0],
+  ["شهداء الأمس", 33.2, S.S12, "cream", 20, 8],
+  ["مسافر", 37.84, S.S13a, "gray", 270, -8],
+  ["رايح يعتمر", 40.2, S.S13b, "black", 330, 10],
+  ["من الأبيض للأحمر", 42.85, S.S14, "gray", 75, -6],
+  ["قصيدة ١", 46.5, S.S15, "black", 0, 0],
+  ["قصيدة ٢", 50.22, S.S15b, "black", 70, -8],
+  ["حنا مقابيس الوغى", 52.8, S.S16, "gray", 0, 10],
+  ["وحنا مطببة الكبود", 55.6, S.S16b, "black", 300, -10],
+  ["سلماننا", 58.25, S.S17, "red", 90, 8],
+  ["رعديد", 60.52, S.S18, "black", 15, -8],
+  ["السعودية خط أحمر", 63.4, S.End, "black", 90, 0],
 ];
-const W = TIMELINE.map(([name, t, , kind, ang, rot], k) =>
-  makeWin(name, sf(t), k + 1 < TIMELINE.length ? sf(TIMELINE[k + 1][1]) : totalFramesV2(), kind, ang, rot),
+/** start frame of the last word spoken before frame b */
+const lastWordBefore = (b: number) => WORDS.reduce((m, _, i) => (wf(i) < b ? Math.max(m, wf(i)) : m), -1e9);
+const N: Node[] = buildWorld(
+  TIMELINE.map(([name, t, , kind, dir, rot], k) => ({
+    name,
+    from: sf(t),
+    to: k + 1 < TIMELINE.length ? sf(TIMELINE[k + 1][1]) : totalFramesV2(),
+    kind,
+    dir,
+    rot,
+    minStart: lastWordBefore(sf(t)) + 11,
+  })),
 );
 const SCENES = TIMELINE.map(([, , C]) => C);
 
 const RED_FLIP = wf(90); // «للأحمر»: scene 14 turns dark
 const BOOMS = [wf(4) + 1, wf(14) + 1, RED_FLIP, wf(117) + 1, sf(63.4)];
-const FLASHES = [wf(14), RED_FLIP, sf(63.4)];
-const IRIS = [sf(10.8), sf(33.2), sf(52.8)];
+const FLASHES = [wf(14), RED_FLIP];
 
 const S14 = TIMELINE.findIndex(([, , C]) => C === S.S14);
-const kindOf = (k: number, g: number): Kind => (k === S14 && g >= RED_FLIP ? "hot" : W[k].kind);
+const kindOf = (k: number, g: number): Kind => (k === S14 && g >= RED_FLIP ? "hot" : N[k].kind);
 const toneAt = (g: number): Tone => {
-  let k = 0;
-  for (let j = 0; j < W.length; j++) if (g >= W[j].from) k = j;
-  const kind = kindOf(k, g);
+  const {a, b, mix} = bgAt(N, g, kindOf);
+  const kind = mix < 0.5 ? a : b;
   return kind === "gray" || kind === "cream" ? "light" : "dark";
 };
 
@@ -112,9 +120,9 @@ const BgLayer: React.FC<{kind: Kind; shift: number; opacity: number}> = ({kind, 
 const TAN33 = Math.tan((33 * Math.PI) / 180);
 const WorldBg: React.FC = () => {
   const g = useCurrentFrame();
-  const {a, b, mix} = bgAt(W, g, kindOf);
-  const ws = worldShift(W, g);
-  const shift = 0.55 * (ws.x + ws.y * TAN33); // beams are tilted 33°: a vertical move shifts them sideways
+  const {a, b, mix} = bgAt(N, g, kindOf);
+  const c = camAt(N, g);
+  const shift = -0.55 * (c.x + c.y * TAN33); // beams are tilted 33°: a vertical move shifts them sideways
   return (
     <AbsoluteFill>
       <BgLayer kind={a} shift={shift} opacity={1} />
@@ -123,26 +131,117 @@ const WorldBg: React.FC = () => {
   );
 };
 
-/** directional motion blur along the camera velocity (SVG blur on one axis inside a rotated frame) */
-const Panel: React.FC<{k: number; children: React.ReactNode}> = ({k, children}) => {
+/* ───────────── the trail: a dotted red line that leads the camera from one place to the next ───────────── */
+const Trails: React.FC = () => {
+  const g = useCurrentFrame();
+  const c = camAt(N, g);
+  return (
+    <svg style={{position: "absolute", left: 0, top: 0, width: 1, height: 1, overflow: "visible"}}>
+      {N.slice(1).map((n, j) => {
+        const k = j + 1;
+        const f0 = holdOf(N, k - 1).b;
+        const f1 = holdOf(N, k).a;
+        const o = interpolate(g, [f0 - 2, f0 + 3, f1 + 2, f1 + 12], [0, 1, 1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+        if (o <= 0) return null;
+        // from inside the previous place to inside the next one, through the open world between them
+        const mx = N[k - 1].X + (n.ux * n.D) / 2;
+        const my = N[k - 1].Y + (n.uy * n.D) / 2;
+        const back = 360;
+        const len = back + 140;
+        const sx = mx - n.ux * back;
+        const sy = my - n.uy * back;
+        // the head runs a bit ahead of the screen centre, so the eye follows it
+        const along = (c.x - sx) * n.ux + (c.y - sy) * n.uy + 230;
+        const t = Math.min(len, Math.max(0, along));
+        if (t <= 2) return null;
+        const hx = sx + n.ux * t;
+        const hy = sy + n.uy * t;
+        const onRed = [N[k - 1].kind, n.kind].includes("red");
+        const col = onRed ? "white" : RED;
+        const ang = (Math.atan2(n.uy, n.ux) * 180) / Math.PI;
+        const done = interpolate(t, [len - 60, len], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+        return (
+          <g key={n.name} opacity={o}>
+            <circle cx={sx} cy={sy} r={13} fill="none" stroke={col} strokeWidth={6} />
+            <line x1={sx + n.ux * 34} y1={sy + n.uy * 34} x2={hx} y2={hy} stroke={col} strokeWidth={11} strokeLinecap="round" strokeDasharray="1 26" />
+            {done < 1 && <circle cx={hx} cy={hy} r={15} fill={col} opacity={1 - done} style={{filter: `drop-shadow(0 0 14px ${col})`}} />}
+            {done > 0 && (
+              <path
+                d="M -30 -21 L 0 0 L -30 21"
+                transform={`translate(${hx + n.ux * 8} ${hy + n.uy * 8}) rotate(${ang})`}
+                fill="none"
+                stroke={col}
+                strokeWidth={9}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                opacity={done}
+              />
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
+const SceneAt: React.FC<{k: number; C: React.FC<S.SP>; start: number; dur: number}> = ({k, C, start, dur}) => {
   const lf = useCurrentFrame();
-  const g = lf + mountRange(W, k).start;
-  const {x, y, r, vx, vy} = panelAt(W, k, g);
-  const v = Math.hypot(vx, vy);
-  const sigma = Math.min(55, v * 0.09);
-  const moved = <AbsoluteFill style={{transform: `translate(${x}px, ${y}px) rotate(${r}deg)`}}>{children}</AbsoluteFill>;
-  if (sigma < 0.8) return moved;
+  const o = sceneOffset(N, k, camAt(N, lf + start));
+  return <C from={start} dur={dur} px={o.x} py={o.y} />;
+};
+
+/** the whole world seen through the camera, with a light directional motion blur while it travels */
+const World: React.FC = () => {
+  const g = useCurrentFrame();
+  const c = camAt(N, g);
+  const world = (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        top: 0,
+        width: 0,
+        height: 0,
+        transformOrigin: "0 0",
+        transform: `translate(${SW / 2}px, ${SH / 2}px) scale(${c.z}) rotate(${-c.r}deg) translate(${-c.x}px, ${-c.y}px)`,
+      }}
+    >
+      <Trails />
+      {N.map((n, k) => {
+        const {start, end} = mountRange(N, k);
+        if (g < start || g >= end) return null;
+        const C = SCENES[k];
+        return (
+          <div key={n.name} style={{position: "absolute", left: n.X - SW / 2, top: n.Y - SH / 2, width: SW, height: SH, transform: `rotate(${n.th}deg)`}}>
+            <Sequence name={n.name} from={start} durationInFrames={end - start}>
+              <SceneAt k={k} C={C} start={start} dur={end - start} />
+            </Sequence>
+          </div>
+        );
+      })}
+    </div>
+  );
+  if (!moveAt(N, g)) return <AbsoluteFill>{world}</AbsoluteFill>;
+  const a = camAt(N, g - 0.5);
+  const b = camAt(N, g + 0.5);
+  const r = (-c.r * Math.PI) / 180;
+  const wx = b.x - a.x;
+  const wy = b.y - a.y;
+  // screen velocity of the content is opposite to the camera's
+  const vx = -c.z * (wx * Math.cos(r) - wy * Math.sin(r));
+  const vy = -c.z * (wx * Math.sin(r) + wy * Math.cos(r));
+  const sigma = Math.min(16, Math.hypot(vx, vy) * 0.075);
+  if (sigma < 0.8) return <AbsoluteFill>{world}</AbsoluteFill>;
   const ang = (Math.atan2(vy, vx) * 180) / Math.PI;
-  const id = `mb-${k}`;
   return (
     <AbsoluteFill>
       <svg style={{position: "absolute", width: 0, height: 0}}>
-        <filter id={id} x="-60%" y="-60%" width="220%" height="220%" colorInterpolationFilters="sRGB">
+        <filter id="mb" x="-60%" y="-60%" width="220%" height="220%" colorInterpolationFilters="sRGB">
           <feGaussianBlur stdDeviation={`${sigma} 0`} />
         </filter>
       </svg>
-      <AbsoluteFill style={{transform: `rotate(${ang}deg)`, filter: `url(#${id})`}}>
-        <AbsoluteFill style={{transform: `rotate(${-ang}deg)`}}>{moved}</AbsoluteFill>
+      <AbsoluteFill style={{transform: `rotate(${ang}deg)`, filter: "url(#mb)"}}>
+        <AbsoluteFill style={{transform: `rotate(${-ang}deg)`}}>{world}</AbsoluteFill>
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -168,26 +267,9 @@ const Punch: React.FC<{children: React.ReactNode}> = ({children}) => {
 
 const Flash: React.FC<{at: number}> = ({at}) => {
   const f = useCurrentFrame();
-  const o = interpolate(f, [at - 1, at, at + 3], [0, 0.9, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
+  const o = interpolate(f, [at - 1, at, at + 3], [0, 0.6, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
   if (o <= 0) return null;
   return <AbsoluteFill style={{backgroundColor: "white", opacity: o}} />;
-};
-
-/** white lens/iris bloom across a cut (as in the reference) */
-const Iris: React.FC<{at: number}> = ({at}) => {
-  const f = useCurrentFrame();
-  const d = f - at;
-  if (d < -6 || d > 9) return null;
-  const r = interpolate(d, [-6, 2], [80, 1500], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
-  const o = interpolate(d, [-6, -2, 3, 9], [0, 1, 1, 0], {extrapolateLeft: "clamp", extrapolateRight: "clamp"});
-  return (
-    <AbsoluteFill
-      style={{
-        opacity: o,
-        background: `radial-gradient(circle at 50% 50%, rgba(255,255,255,1) 0px, rgba(255,255,255,0.96) ${r * 0.5}px, rgba(255,255,255,0) ${r}px)`,
-      }}
-    />
-  );
 };
 
 const Vignette: React.FC = () => (
@@ -229,32 +311,14 @@ const Handle: React.FC = () => {
   );
 };
 
-const PanelScene: React.FC<{k: number; C: React.FC<S.SP>; start: number; dur: number}> = ({k, C, start, dur}) => {
-  const lf = useCurrentFrame();
-  const {x, y} = panelAt(W, k, lf + start);
-  return <C from={start} dur={dur} px={x} py={y} />;
-};
-
 export const Montage: React.FC = () => {
   ensureFonts();
   return (
     <AbsoluteFill style={{backgroundColor: "#050505"}}>
       <Punch>
         <WorldBg />
-        {SCENES.map((C, k) => {
-          const {start, end} = mountRange(W, k);
-          return (
-            <Sequence key={W[k].name} name={W[k].name} from={start} durationInFrames={end - start}>
-              <Panel k={k}>
-                <PanelScene k={k} C={C} start={start} dur={end - start} />
-              </Panel>
-            </Sequence>
-          );
-        })}
+        <World />
       </Punch>
-      {IRIS.map((x) => (
-        <Iris key={`i${x}`} at={x} />
-      ))}
       {FLASHES.map((x) => (
         <Flash key={`f${x}`} at={x} />
       ))}
@@ -269,9 +333,9 @@ export const Montage: React.FC = () => {
           <Html5Audio src={staticFile("sfx/boom.wav")} volume={0.42} />
         </Sequence>
       ))}
-      {W.slice(1).map(({from}) => (
-        <Sequence key={`wh-${from}`} from={Math.max(0, from - 6)} durationInFrames={FPS} name="whoosh">
-          <Html5Audio src={staticFile("sfx/whoosh.wav")} volume={0.22} />
+      {N.slice(1).map((n, j) => (
+        <Sequence key={`wh-${n.from}`} from={Math.max(0, holdOf(N, j).b - 2)} durationInFrames={FPS} name="whoosh">
+          <Html5Audio src={staticFile("sfx/whoosh.wav")} volume={0.2} />
         </Sequence>
       ))}
     </AbsoluteFill>

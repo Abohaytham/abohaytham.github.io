@@ -636,8 +636,8 @@ const CircleCredit: React.FC<{src: string; w: number}> = ({src, w}) => {
 };
 
 /**
- * Scene shell: scene context for word timing + camera offset (for parallax) and a slow push-in.
- * Entry/exit motion is done by the camera in Montage (whip pans across one continuous world), and the
+ * Scene shell: scene context for word timing + camera offset (for parallax).
+ * All motion between scenes is one camera flying over one wide world (see camera.ts), and the
  * background is the global world background — `bg` is kept only to document each scene's look.
  */
 export const Shell: React.FC<{from: number; dur: number; px?: number; py?: number; bg?: React.ReactNode; children: React.ReactNode}> = ({
@@ -647,11 +647,9 @@ export const Shell: React.FC<{from: number; dur: number; px?: number; py?: numbe
   py = 0,
   children,
 }) => {
-  const f = useCurrentFrame();
-  const push = interpolate(f, [0, dur], [1, 1.06], clamp);
   return (
     <SceneCtx.Provider value={{from, dur, px, py}}>
-      <AbsoluteFill style={{transform: `scale(${push})`}}>{children}</AbsoluteFill>
+      <AbsoluteFill>{children}</AbsoluteFill>
     </SceneCtx.Provider>
   );
 };

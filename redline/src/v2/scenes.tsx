@@ -97,7 +97,7 @@ export const S3: React.FC<SP> = (p) => {
           <KW i={12} size={86} color="white" w={700} />
         </Row>
       </Stack>
-      <Photo src="img/airport2.jpg" x={120} y={1060} w={720} h={480} rot={-4} at={at(10)} />
+      <Photo src="img/airport2.jpg" x={120} y={1060} w={720} h={480} rot={-4} at={0} />
       <Chevrons at={at(9)} x={120} y={960} color="white" />
       <Dots at={at(12)} x={830} y={1590} color="white" />
     </Shell>
